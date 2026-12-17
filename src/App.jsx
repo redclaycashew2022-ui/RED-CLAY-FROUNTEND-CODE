@@ -20,6 +20,7 @@ import Contact from "./component/Contact";
 import AdminDashboard from "./admin/AdminDashboard";
 import OrderConfirmation from "./component/OrderConfirmation";
 import AdminOrders from "./admin/AdminOrders";
+import ChatWidget from "./component/ChatWidget";
 
 // Import AuthProvider and ProtectedRoute
 import { AuthProvider } from "./context/AuthContext.jsx";
@@ -171,6 +172,7 @@ function RouteLayout() {
         </Routes>
       </main>
       {!hideHeaderFooter && <Footer />}
+       {!hideHeaderFooter && <ChatWidget />}
     </>
   );
 }

@@ -363,7 +363,7 @@ useEffect(() => {
     setIsMobileMenuOpen(false);
   };
 
-  const cashewMessages = "🌱 100% Organic Farm Fresh Cashews from Panruti 📍";
+  const cashewMessages = "🔥Cashew Combo Pack – Limited Offer!🎁";
 
   return (
     <>

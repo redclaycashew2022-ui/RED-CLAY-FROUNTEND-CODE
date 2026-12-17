@@ -2,6 +2,11 @@ import React, { useEffect, useState, lazy, Suspense } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { API_BASE_URL, productApi } from "../services/api";
+import comboBanner from "../images/cashewcomboimages.png";
+import featNatural from "../images/natural.jpg";
+import featProtein from "../images/protin.jpg";
+import featEnergy from "../images/energy.jpg";
+import featPremium from "../images/premium.jpg";
 
 import W180 from "../wwimages/W180.png";
 import W210 from "../wwimages/W210.png";
@@ -19,6 +24,7 @@ import GreenChili from "../wwimages/GreenChili.png";
 import BlockPepperSalted from "../wwimages/BlockPepperSalted.png";
 import RawSpicycashewwithskin from "../wwimages/RawSpicycashewwithskin.png";
 import honeyroasted from "../wwimages/honeyroasted.png";
+
 
 // Lazy-loaded modal components — none of these render until a product is
 // clicked, so keeping them out of the initial bundle speeds up first paint.
@@ -49,7 +55,7 @@ import container4Long from "../images/4conatinerwithlong.png";
 import HomeLayout from "./HomeLayout";
 import { useCart } from "../context/CartContext";
 
-import celebHero from "../images/celebration.png";
+import celebHero from "../images/celebration.webp";
 import celebHamper from "../images/hamper.png";
 import celebDryFruits from "../images/dryfruits.jpg";
 import celebRawHoney from "../images/Raw honey with Nuts.jpg";
@@ -198,6 +204,76 @@ const celebrationCollection = [
   { id: "container4long", name: "Signature 4-Compartment Dry Fruit Gift Box", image: container4Long, homepageCollection: "4-Compartment Box" },
 ];
 
+
+
+// Combo-la irukkura cashew types (4 line description ovvondrukkum)
+const comboCashews = [
+  {
+    id: "pepper",
+    name: "Pepper Cashew",
+    image: BlockPepperSalted,
+    lines: [
+      "Crunchy roasted cashews with black pepper",
+      "Zesty, mild-spicy kick in every bite",
+      "Lightly salted, perfectly balanced taste",
+      "Best tea-time & evening snack",
+    ],
+  },
+  {
+    id: "salted",
+    name: "Salted Cashew",
+    image: saltedcashew,
+    lines: [
+      "Crisp and buttery premium cashews",
+      "Lightly salted to bring out natural taste",
+      "Roasted to a golden perfection",
+      "Ready to eat, anytime snack",
+    ],
+  },
+  {
+    id: "masala",
+    name: "Masala Cashew",
+    image: RawSpicycashewwithskin,
+    lines: [
+      "Tossed in a spicy Indian masala blend",
+      "Bold, aromatic and full of flavour",
+      "Crunchy texture with a tangy finish",
+      "Perfect for parties & travel snacking",
+    ],
+  },
+  {
+    id: "chili",
+    name: "Chili Cashew",
+    image: GreenChili,
+    lines: [
+      "Green chili flavour for spice lovers",
+      "Spicy yet tasty, never too harsh",
+      "Crunchy bite with a fresh taste",
+      "Great with tea, juice or movie time",
+    ],
+  },
+  {
+    id: "wsplit",
+    name: "W Split Cashew",
+    image: WSplit,
+    lines: [
+      "Naturally split whole white cashews",
+      "Sweet, creamy and fresh Panruti taste",
+      "Ideal for cooking, sweets & gravies",
+      "Premium quality at a friendly price",
+    ],
+  },
+];
+
+const comboFeatures = [
+  { image: featNatural, label: "100% Natural" },
+  { image: featProtein, label: "Rich in Protein" },
+  { image: featEnergy, label: "Boosts Energy" },
+  { image: featPremium, label: "Premium Quality" },
+];
+const COMBO_PRICE = 650;
+const COMBO_MRP = 799;
+
 // Simple shimmer skeleton for product-style cards while API data loads.
 const ProductCardSkeleton = () => (
   <div className="flex-shrink-0 snap-start w-[45%] sm:w-[32%] md:w-[24%] lg:w-[20%] xl:w-[15%]">
@@ -315,6 +391,33 @@ const Home = () => {
       setLoadingCollectionId(null);
     }
   };
+
+  const [comboLoading, setComboLoading] = useState(false);
+
+const handleComboClick = async () => {
+  setComboLoading(true);
+  try {
+    const all = await productApi.getAll();
+    const list = Array.isArray(all) ? all : [];
+
+    // "Cashew Combo Offer" first, matha products keezha
+    const combo = list.filter((p) => (p.name || "").trim() === "Cashew Combo Offer");
+    const others = list.filter((p) => (p.name || "").trim() !== "Cashew Combo Offer");
+
+    navigate("/products", {
+      state: {
+        products: [...combo, ...others],
+        subcategory: "Gift Basket",
+        fromCollection: true,
+      },
+    });
+  } catch (error) {
+    console.error("Error loading combo product:", error);
+    navigate("/products");
+  } finally {
+    setComboLoading(false);
+  }
+};
 
   const fetchGalleryProducts = async (filter = {}) => {
     const all = await productApi.getAll();
@@ -641,6 +744,10 @@ const Home = () => {
           </motion.div>
         </div>
       </div>
+
+      
+
+
 
       {/* Elevate Every Celebration Section — renders immediately, no scroll-gate */}
       <section className="py-12 md:py-16 px-4 sm:px-6 lg:px-8 bg-[#FAF9F6]">
