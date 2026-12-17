@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import W180 from "../wwimages/W180.png";
 import W210 from "../wwimages/W210.png";
-import W240 from "../wwimages/W240.png";
+import W240 from "../wwimages/W240.webp";
 import W320 from "../wwimages/W320.png";
 import W450 from "../wwimages/W450.png";
 import { Link } from "react-router-dom";

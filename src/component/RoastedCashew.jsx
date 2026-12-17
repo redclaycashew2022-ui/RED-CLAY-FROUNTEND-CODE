@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Roasted from "../wwimages/Roasted.png";
+import Roasted from "../wwimages/Roasted.webp";
 import { useCart } from "../context/CartContext";
 import { API_BASE_URL } from "../services/api";
 import {

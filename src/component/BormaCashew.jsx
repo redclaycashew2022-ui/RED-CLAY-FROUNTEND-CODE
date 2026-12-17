@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import BormaCashewwithSkin from "../wwimages/BormaCashewwithSkin.png";
+import BormaCashewwithSkin from "../wwimages/BormaCashewwithSkin.webp";
 import { useCart } from "../context/CartContext";
 import { useNavigate } from "react-router-dom"; // 👈 ADD THIS
 import { API_BASE_URL } from "../services/api";

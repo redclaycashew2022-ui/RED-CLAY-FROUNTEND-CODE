@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import RwaSpicyCashewImage from "../wwimages/RawSpicycashewwithskin.png";
+import RwaSpicyCashewImage from "../wwimages/RawSpicycashewwithskin.webp";
 import { useCart } from "../context/CartContext";
 import {
   FaHeart,

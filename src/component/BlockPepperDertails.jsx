@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import BlockPepperSalted from "../wwimages/BlockPepperSalted.png"; // Use your actual image path
+import BlockPepperSalted from "../wwimages/BlockPepperSalted.webp"; // Use your actual image path
 import { useCart } from "../context/CartContext";
 import {
   FaPepperHot,

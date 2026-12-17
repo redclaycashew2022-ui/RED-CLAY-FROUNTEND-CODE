@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import W240 from "../wwimages/W240.png";
+import W240 from "../wwimages/W240.webp";
 import { useCart } from "../context/CartContext";
 import { API_BASE_URL } from "../services/api";
 import {
